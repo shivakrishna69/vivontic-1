@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business & Customer Support | VIVONTIC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #ffffff; --white: #0a0a0a; --accent: #0a0a0a; --accent-dim: #333333;
+      --mid: #f5f5f5; --mid2: #efefef; --border: rgba(0,0,0,0.08); --border-md: rgba(0,0,0,0.13);
+      --text-muted: rgba(0,0,0,0.38); --text-mid: rgba(0,0,0,0.65);
+      --font-display: 'Inter', sans-serif; --font-body: 'Inter', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 20px 56px; background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.14em; color: var(--white); text-decoration: none; }
+    .nav-back { display: inline-flex; align-items: center; gap: 8px; color: var(--text-mid); font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: color 0.2s; }
+    .nav-back:hover { color: var(--accent); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 22px; border-radius: 2px; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--accent-dim); }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+
+    /* PAGE HERO */
+    .page-hero { padding: 160px 56px 88px; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .page-hero::before { content: ''; position: absolute; top: -20%; right: -8%; width: 50vw; height: 50vw; background: radial-gradient(ellipse, rgba(200,240,75,0.06) 0%, transparent 65%); pointer-events: none; }
+    .breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 0.7rem; font-family: var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 32px; }
+    .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+    .breadcrumb-sep { color: var(--border-md); }
+    .area-num { font-family: var(--font-display); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .area-num::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+    .page-h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.8rem, 6vw, 5.5rem); line-height: 1.02; letter-spacing: -0.025em; max-width: 860px; margin-bottom: 24px; }
+    .page-h1 em { font-style: normal; color: var(--accent); }
+    .page-tagline { font-family: var(--font-display); font-size: clamp(1rem, 1.8vw, 1.3rem); font-weight: 400; color: var(--text-mid); max-width: 680px; margin-bottom: 40px; line-height: 1.6; letter-spacing: 0.01em; }
+    .page-intro { font-size: 1rem; font-weight: 300; color: var(--text-mid); max-width: 680px; line-height: 1.82; margin-bottom: 48px; }
+    .page-hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 15px 34px; border-radius: 2px; text-decoration: none; transition: all 0.2s; }
+    .page-hero-cta:hover { background: var(--accent-dim); transform: translateY(-2px); }
+    .hero-stat-row { display: flex; gap: 48px; margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--border); }
+    .hero-stat { }
+    .hero-stat-val { font-family: var(--font-display); font-weight: 800; font-size: 2rem; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+    .hero-stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.04em; }
+
+    /* S LABEL */
+    .s-label { font-family: var(--font-display); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+    .s-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+
+    /* INTRO SECTION */
+    .intro-section { padding: 88px 56px; background: var(--mid); border-bottom: 1px solid var(--border); }
+    .intro-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 88px; align-items: start; }
+    .intro-left h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 24px; }
+    .intro-left h2 em { font-style: normal; color: var(--accent); }
+    .intro-left p { font-size: 0.97rem; color: var(--text-mid); font-weight: 300; line-height: 1.82; }
+    .intro-left p + p { margin-top: 14px; }
+    .model-points { display: flex; flex-direction: column; gap: 0; }
+    .model-point { display: flex; gap: 18px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .model-point:first-child { padding-top: 0; }
+    .mp-icon { font-size: 1.3rem; flex-shrink: 0; width: 32px; }
+    .mp-title { font-family: var(--font-display); font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+    .mp-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* CAPABILITIES */
+    .cap-section { padding: 88px 56px; background: var(--black); }
+    .cap-inner { max-width: 1140px; margin: 0 auto; }
+    .cap-header { margin-bottom: 52px; }
+    .cap-header h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; margin-top: 12px; }
+    .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border-md); border: 1px solid var(--border-md); }
+    .cap-card { background: var(--black); padding: 44px 40px; }
+    .cap-card-num { font-family: var(--font-display); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.22em; color: var(--accent); margin-bottom: 16px; }
+    .cap-card-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; line-height: 1.3; }
+    .cap-card-sub { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 12px; letter-spacing: 0.02em; }
+    .cap-card-desc { font-size: 0.88rem; color: var(--text-mid); line-height: 1.72; font-weight: 300; }
+
+    /* ROLES + CASES */
+    .rc-section { padding: 88px 56px; background: var(--mid); border-top: 1px solid var(--border); }
+    .rc-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+    .rc-block h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 2.5vw, 1.9rem); margin: 14px 0 28px; line-height: 1.2; }
+    .roles-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+    .role-tag { font-size: 0.78rem; font-family: var(--font-display); font-weight: 600; padding: 7px 14px; border: 1px solid var(--border-md); border-radius: 2px; color: var(--text-mid); transition: all 0.2s; }
+    .role-tag:hover { border-color: var(--accent); color: var(--accent); }
+    .cases-list { list-style: none; }
+    .cases-list li { display: flex; gap: 12px; align-items: flex-start; padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--text-mid); font-weight: 300; line-height: 1.5; }
+    .cases-list li::before { content: '→'; color: var(--accent); flex-shrink: 0; font-family: var(--font-display); font-weight: 700; margin-top: 1px; }
+
+    /* EXEC MODEL */
+    .model-section { padding: 88px 56px; background: var(--black); border-top: 1px solid var(--border); }
+    .model-inner { max-width: 1140px; margin: 0 auto; }
+    .model-header { margin-bottom: 52px; max-width: 640px; }
+    .model-header h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; margin-top: 12px; }
+    .model-header p { font-size: 0.97rem; color: var(--text-mid); font-weight: 300; line-height: 1.8; margin-top: 16px; }
+    .model-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .model-item { background: var(--black); padding: 36px 28px; }
+    .model-icon { font-size: 1.6rem; margin-bottom: 16px; }
+    .model-title { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; }
+    .model-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* CTA SECTION */
+    .cta-section { padding: 100px 56px; background: var(--mid); border-top: 1px solid var(--border); }
+    .cta-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center; }
+    .cta-text h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .cta-text h2 em { font-style: normal; color: var(--accent); }
+    .cta-text p { font-size: 0.97rem; color: var(--text-mid); font-weight: 300; line-height: 1.8; max-width: 540px; }
+    .cta-btns { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 15px 32px; border-radius: 2px; text-decoration: none; transition: all 0.2s; white-space: nowrap; }
+    .btn-primary:hover { background: var(--accent-dim); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--text-mid); font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--border-md); padding: 12px 24px; border-radius: 2px; transition: all 0.2s; white-space: nowrap; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* OTHER AREAS NAV */
+    .other-section { padding: 72px 56px; background: var(--black); border-top: 1px solid var(--border); }
+    .other-inner { max-width: 1140px; margin: 0 auto; }
+    .other-inner h3 { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: 28px; color: var(--text-mid); letter-spacing: 0.04em; }
+    .other-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .other-card { background: var(--black); padding: 24px 22px; text-decoration: none; color: inherit; transition: background 0.2s; position: relative; overflow: hidden; }
+    .other-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+    .other-card:hover { background: rgba(200,240,75,0.025); }
+    .other-card:hover::after { transform: scaleX(1); }
+    .oc-num { font-size: 0.58rem; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 8px; }
+    .oc-title { font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; line-height: 1.35; color: var(--text-mid); }
+
+    /* FOOTER */
+    footer { padding: 40px 56px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--black); }
+    .footer-logo { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.14em; font-size: 1.1rem; color: var(--white); text-decoration: none; }
+    .footer-copy { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .cap-grid { grid-template-columns: 1fr; }
+      .rc-inner { grid-template-columns: 1fr; gap: 52px; }
+      .intro-inner { grid-template-columns: 1fr; gap: 48px; }
+      .cta-inner { grid-template-columns: 1fr; }
+      .cta-btns { align-items: flex-start; flex-direction: row; }
+      .model-grid { grid-template-columns: repeat(2, 1fr); }
+      .other-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .page-hero, .intro-section, .cap-section, .rc-section, .model-section, .cta-section, .other-section { padding-left: 24px; padding-right: 24px; }
+      .hero-stat-row { gap: 28px; flex-wrap: wrap; }
+      .model-grid { grid-template-columns: 1fr; }
+      .other-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">VIVONTIC</a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Back to Home</a>
+    <a href="index.html#contact" class="nav-cta">Start a Conversation →</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>Execution Areas</span>
+    <span class="breadcrumb-sep">/</span>
+    <span>Business & Customer Support</span>
+  </div>
+  <div class="area-num">Execution Area 06 — Business & Customer Support</div>
+  <h1 class="page-h1">Business &<br><em>Customer Support</em></h1>
+  <p class="page-tagline">Structured Support Infrastructure for Business Continuity</p>
+  <p class="page-intro">Vivontic professionals help organizations operate essential support functions efficiently. From customer service and HR administration to finance operations and executive assistance — we provide execution-ready support that scales with your business.</p>
+  <a href="index.html#contact" class="page-hero-cta">Activate Support Execution →</a>
+  <div class="hero-stat-row">
+    <div class="hero-stat"><div class="hero-stat-val">Days</div><div class="hero-stat-label">Typical onboarding time</div></div><div class="hero-stat"><div class="hero-stat-val">9+</div><div class="hero-stat-label">Support specialisations</div></div><div class="hero-stat"><div class="hero-stat-val">SLA</div><div class="hero-stat-label">Driven delivery</div></div>
+  </div>
+</div>
+
+<!-- INTRO + MODEL -->
+<section class="intro-section">
+  <div class="intro-inner">
+    <div class="intro-left">
+      <div class="s-label">What This Means</div>
+      <h2>We don't replace core leadership. <em>We operationalize their execution layer.</em></h2>
+      <p>Vivontic provides execution-ready operational support across customer service, finance, and human resources environments. We manage execution-heavy support workflows with defined processes, measurable service standards, and scalable delivery models — ensuring operational stability without expanding internal headcount.</p><p>Whether strengthening customer service, streamlining finance workflows, or stabilizing HR administration — Vivontic delivers structured support execution designed for reliability and scale.</p>
+    </div>
+    <div>
+      <div class="s-label">Our Model</div>
+      <div class="model-points">
+        <div class="model-point"><div class="mp-icon">🎧</div><div><div class="mp-title">SLA-Driven Service Standards</div><div class="mp-desc">Every support workflow operates within defined service level agreements and escalation frameworks.</div></div></div><div class="model-point"><div class="mp-icon">📝</div><div><div class="mp-title">Compliance-Aware Documentation</div><div class="mp-desc">Finance, HR, and customer records managed with audit-ready traceability and data governance.</div></div></div><div class="model-point"><div class="mp-icon">🔄</div><div><div class="mp-title">Scalable Support Capacity</div><div class="mp-desc">Headcount scales with ticket volume, hiring cycles, and business growth — without fixed overhead.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="cap-section">
+  <div class="cap-inner">
+    <div class="cap-header">
+      <div class="s-label">Core Capabilities</div>
+      <h2>Our Business & Customer Support Capabilities</h2>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-card"><div class="cap-card-num">Capability 01</div><div class="cap-card-title">Customer & Technical Support Operations</div><div class="cap-card-sub">Structured interaction management across service channels</div><div class="cap-card-desc">We handle customer inquiries across email, chat, and ticketing systems — including structured technical issue resolution and escalation management. Defined response frameworks and documentation standards ensure consistent service quality and measurable performance.</div></div><div class="cap-card"><div class="cap-card-num">Capability 02</div><div class="cap-card-title">Customer Success Support</div><div class="cap-card-sub">Operational reinforcement of lifecycle and retention processes</div><div class="cap-card-desc">We support onboarding coordination, structured account communication, follow-up workflows, and retention initiatives. Our process-driven execution strengthens customer continuity and long-term satisfaction.</div></div><div class="cap-card"><div class="cap-card-num">Capability 03</div><div class="cap-card-title">Finance & Accounting Operations</div><div class="cap-card-sub">Reliable execution of financial workflows</div><div class="cap-card-desc">We prepare bookkeeping data, process invoices, manage financial documentation, and support structured accounting operations. Controlled workflows and documentation standards ensure transparency, accuracy, and audit readiness.</div></div><div class="cap-card"><div class="cap-card-num">Capability 04</div><div class="cap-card-title">HR Operations & Recruiting Support</div><div class="cap-card-sub">Process-driven people operations execution</div><div class="cap-card-desc">We manage employee records, coordinate onboarding processes, conduct CV screening, and handle structured candidate communication. Our approach ensures compliance, administrative efficiency, and continuity across HR operations.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES + USE CASES -->
+<section class="rc-section">
+  <div class="rc-inner">
+    <div class="rc-block">
+      <div class="s-label">Who You Access</div>
+      <h3>Typical Roles</h3>
+      <div class="roles-wrap">
+        <span class="role-tag">Customer Support Agents</span><span class="role-tag">Technical Support Agents</span><span class="role-tag">Customer Success Assistants</span><span class="role-tag">Accounting Assistants</span><span class="role-tag">Invoice Processing Specialists</span><span class="role-tag">HR Operations Assistants</span><span class="role-tag">Recruiting Coordinators</span><span class="role-tag">Virtual Executive Assistants</span><span class="role-tag">Appointment Setting Specialists</span>
+      </div>
+    </div>
+    <div class="rc-block">
+      <div class="s-label">Where They Work</div>
+      <h3>Typical Use Cases</h3>
+      <ul class="cases-list">
+        <li>Customer support via email, chat, and ticket systems</li><li>Onboarding coordination and customer success support</li><li>Invoice processing and bookkeeping preparation</li><li>Recruitment coordination and CV screening</li><li>Executive assistance, scheduling, and inbox management</li><li>HR records management and onboarding administration</li><li>Financial documentation and audit preparation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTION MODEL -->
+<section class="model-section">
+  <div class="model-inner">
+    <div class="model-header">
+      <div class="s-label">Delivery Standards</div>
+      <h2>Execution Model</h2>
+      <p>Vivontic support teams operate as structured execution units — aligned with your governance standards, compliance requirements, and internal systems.</p>
+    </div>
+    <div class="model-grid">
+      <div class="model-item"><div class="model-icon">📋</div><div class="model-title">SLA-driven service workflows</div><div class="model-desc">Defined service standards with clear accountability and escalation paths.</div></div><div class="model-item"><div class="model-icon">🔗</div><div class="model-title">Defined escalation models</div><div class="model-desc">Structured paths for issue resolution ensuring nothing falls through.</div></div><div class="model-item"><div class="model-icon">🔒</div><div class="model-title">Compliance-aware documentation</div><div class="model-desc">Finance, HR, and customer records managed with audit-ready traceability.</div></div><div class="model-item"><div class="model-icon">📈</div><div class="model-title">Scalable support capacity</div><div class="model-desc">Headcount adjusts to support volume, seasons, and growth.</div></div><div class="model-item"><div class="model-icon">🏛️</div><div class="model-title">Long-term operational reliability</div><div class="model-desc">Processes documented and maintained for continuity and handover.</div></div><div class="model-item"><div class="model-icon">⚡</div><div class="model-title">Fast team integration</div><div class="model-desc">Support professionals integrated into your tools and workflows within days.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h2>Stabilize Core Operations <em>Without Expanding Complexity</em></h2>
+      <p>Whether strengthening customer service, streamlining finance workflows, or stabilizing HR administration — Vivontic delivers structured support execution designed for reliability and scale.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="index.html#contact" class="btn-primary">Activate Support Execution →</a>
+      <a href="index.html" class="btn-ghost">← All Execution Areas</a>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER AREAS -->
+<section class="other-section">
+  <div class="other-inner">
+    <h3>Other Execution Areas</h3>
+    <div class="other-grid">
+      <a class="other-card" href="software-development.html"><div class="oc-num">01</div><div class="oc-title">Software Development</div></a><a class="other-card" href="ai-data.html"><div class="oc-num">02</div><div class="oc-title">AI & Data</div></a><a class="other-card" href="data-operations.html"><div class="oc-num">03</div><div class="oc-title">Data Operations</div></a><a class="other-card" href="sales-revenue.html"><div class="oc-num">04</div><div class="oc-title">Sales & Revenue Support</div></a><a class="other-card" href="marketing-content.html"><div class="oc-num">05</div><div class="oc-title">Marketing & Content Operations</div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">VIVONTIC</a>
+  <span class="footer-copy">© 2026 VIVONTIC · Operated by KAYconcept GmbH</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Execution Services – Made Effortless | VIVONTIC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #ffffff; --white: #0a0a0a; --accent: #0a0a0a; --accent-dim: #333333;
+      --mid: #f5f5f5; --border: rgba(0,0,0,0.08); --border-md: rgba(0,0,0,0.13);
+      --text-muted: rgba(0,0,0,0.38); --text-mid: rgba(0,0,0,0.65);
+      --font-display: 'Inter', sans-serif; --font-body: 'Inter', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 20px 56px; background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.14em; color: var(--white); text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 22px; border-radius: 2px; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--accent-dim); }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 140px 56px 100px; position: relative; overflow: hidden; }
+    #hero::before { content: ''; position: absolute; top: -10%; right: -5%; width: 55vw; height: 55vw; background: radial-gradient(ellipse, rgba(200,240,75,0.07) 0%, transparent 68%); pointer-events: none; }
+    #hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--border); }
+    .hero-eyebrow { font-family: var(--font-display); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+    .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+    .hero-h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(3.2rem, 7.5vw, 7rem); line-height: 1.0; letter-spacing: -0.025em; max-width: 960px; margin-bottom: 28px; }
+    .hero-h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 1.1rem; font-weight: 300; color: var(--text-mid); max-width: 500px; margin-bottom: 52px; line-height: 1.75; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 36px; border-radius: 2px; text-decoration: none; transition: all 0.2s; align-self: flex-start; }
+    .hero-cta:hover { background: var(--accent-dim); transform: translateY(-2px); }
+    .hero-scroll { position: absolute; bottom: 36px; left: 56px; font-size: 0.65rem; letter-spacing: 0.18em; color: var(--text-muted); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+    .hero-scroll::after { content: ''; display: block; width: 40px; height: 1px; background: var(--text-muted); }
+
+    /* SECTION BASE */
+    section { padding: 100px 56px; }
+    .s-label { font-family: var(--font-display); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+    .s-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+    .s-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.06; letter-spacing: -0.025em; }
+    .s-title em { font-style: normal; color: var(--accent); }
+    .s-sub { color: var(--text-mid); font-weight: 300; font-size: 1.05rem; line-height: 1.75; max-width: 560px; }
+
+    /* PROBLEM */
+    #problem { background: var(--mid); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .problem-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 88px; align-items: center; }
+    .problem-headline { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 1.1; letter-spacing: -0.02em; }
+    .problem-headline em { font-style: normal; color: var(--accent); }
+    .problem-body p { color: var(--text-mid); font-weight: 300; font-size: 0.97rem; line-height: 1.82; }
+    .problem-body p + p { margin-top: 16px; }
+
+    /* ROLES */
+    #roles { padding: 88px 0; background: var(--black); overflow: hidden; }
+    .roles-header { padding: 0 56px; max-width: 1200px; margin: 0 auto 52px; }
+    .roles-header .s-title { margin: 12px 0 16px; }
+    .marquee-wrap { position: relative; overflow: hidden; mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%); }
+    .marquee-track { display: flex; gap: 14px; width: max-content; animation: marquee 38s linear infinite; }
+    .marquee-track.rev { animation-direction: reverse; animation-duration: 50s; }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .marquee-wrap + .marquee-wrap { margin-top: 12px; }
+    .role-pill { flex-shrink: 0; padding: 11px 22px; border: 1px solid var(--border-md); border-radius: 2px; font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--text-mid); background: rgba(255,255,255,0.025); white-space: nowrap; transition: all 0.2s; cursor: default; }
+    .role-pill:hover { border-color: var(--accent); color: var(--accent); background: rgba(200,240,75,0.04); }
+    .role-pill.hi { border-color: rgba(200,240,75,0.3); color: var(--accent); }
+    :root { --border-md: rgba(245,242,238,0.13); }
+
+    /* EXECUTION AREAS */
+    #execution { background: var(--black); }
+    #execution .inner { max-width: 1140px; margin: 0 auto 52px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+    .exec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-md); border: 1px solid var(--border-md); max-width: 1140px; margin: 0 auto; }
+    .exec-card { background: var(--black); padding: 44px 36px 36px; cursor: pointer; transition: background 0.22s; position: relative; overflow: hidden; text-decoration: none; color: inherit; display: block; }
+    .exec-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+    .exec-card:hover { background: rgba(200,240,75,0.025); }
+    .exec-card:hover::after { transform: scaleX(1); }
+    .exec-num { font-family: var(--font-display); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.22em; color: var(--accent); margin-bottom: 18px; }
+    .exec-title { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; margin-bottom: 14px; line-height: 1.3; }
+    .exec-preview { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .exec-arrow { margin-top: 28px; font-size: 1rem; color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; display: flex; align-items: center; gap: 6px; transition: gap 0.2s; }
+    .exec-card:hover .exec-arrow { gap: 10px; }
+
+    /* HOW IT WORKS */
+    #how { background: var(--mid); border-top: 1px solid var(--border); }
+    #how .inner { max-width: 1140px; margin: 0 auto 52px; }
+    .how-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); max-width: 1140px; margin: 0 auto; }
+    .how-item { background: var(--mid); padding: 40px 28px; }
+    .how-icon { font-size: 1.8rem; margin-bottom: 20px; }
+    .how-name { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; line-height: 1.3; }
+    .how-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* CONTACT — full redesign */
+    #contact { background: #0a0a0a; padding: 0; position: relative; overflow: hidden; }
+    #contact::before { content: ''; position: absolute; top: -30%; right: -10%; width: 55vw; height: 55vw; background: radial-gradient(ellipse, rgba(255,255,255,0.04) 0%, transparent 65%); pointer-events: none; }
+
+    /* top band: big headline */
+    .ct-top { padding: 96px 56px 72px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .ct-top-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+    .ct-headline { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1.04; letter-spacing: -0.03em; color: #ffffff; }
+    .ct-headline em { font-style: normal; color: rgba(255,255,255,0.35); }
+    .ct-tagline { font-size: 1rem; color: rgba(255,255,255,0.5); font-weight: 300; line-height: 1.75; max-width: 420px; margin-bottom: 36px; }
+    .ct-steps { display: flex; flex-direction: column; gap: 0; }
+    .ct-step { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .ct-step:last-child { border-bottom: none; }
+    .ct-step-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.35); flex-shrink: 0; }
+    .ct-step-num { font-family: var(--font-display); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; color: rgba(255,255,255,0.28); flex-shrink: 0; width: 22px; }
+    .ct-step-text { font-size: 0.88rem; color: rgba(255,255,255,0.6); font-weight: 400; }
+    .ct-step-text strong { color: rgba(255,255,255,0.9); font-weight: 600; margin-right: 8px; }
+
+    /* bottom band: the form */
+    .ct-form-wrap { padding: 64px 56px 80px; }
+    .ct-form-inner { max-width: 1140px; margin: 0 auto; }
+    .ct-form-title { font-family: var(--font-display); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 40px; display: flex; align-items: center; gap: 14px; }
+    .ct-form-title::before { content: ''; display: block; width: 28px; height: 1px; background: rgba(255,255,255,0.25); }
+    .ct-form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid rgba(255,255,255,0.1); }
+    .ct-field { display: flex; flex-direction: column; border-right: 1px solid rgba(255,255,255,0.1); position: relative; }
+    .ct-field:last-of-type { border-right: none; }
+    .ct-field label { font-size: 0.6rem; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 18px 22px 0; }
+    .ct-field input { background: transparent; border: none; padding: 8px 22px 18px; color: #ffffff; font-family: var(--font-body); font-size: 0.95rem; font-weight: 400; outline: none; transition: background 0.2s; width: 100%; }
+    .ct-field input::placeholder { color: rgba(255,255,255,0.2); }
+    .ct-field input:focus { background: rgba(255,255,255,0.04); }
+    .ct-field-focus-bar { position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: #ffffff; transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+    .ct-field input:focus ~ .ct-field-focus-bar { transform: scaleX(1); }
+    .ct-message-row { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.1); border-right: none; display: flex; flex-direction: column; }
+    .ct-message-row label { font-size: 0.6rem; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 18px 22px 0; }
+    .ct-message-row textarea { background: transparent; border: none; padding: 8px 22px 20px; color: #ffffff; font-family: var(--font-body); font-size: 0.95rem; font-weight: 400; outline: none; resize: none; height: 110px; transition: background 0.2s; }
+    .ct-message-row textarea::placeholder { color: rgba(255,255,255,0.2); }
+    .ct-message-row textarea:focus { background: rgba(255,255,255,0.03); }
+    .ct-form-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+    .ct-submit { display: inline-flex; align-items: center; gap: 12px; background: #ffffff; color: #0a0a0a; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 40px; border: none; cursor: pointer; transition: all 0.2s; }
+    .ct-submit:hover { background: rgba(255,255,255,0.88); transform: translateY(-2px); }
+    .ct-submit-note { font-size: 0.75rem; color: rgba(255,255,255,0.3); font-weight: 300; }
+    .ct-email-alt { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+    .ct-email-alt a { color: rgba(255,255,255,0.65); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .ct-email-alt a:hover { color: #ffffff; }
+
+    /* FOOTER */
+    footer { padding: 40px 56px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--black); }
+    .footer-logo { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.14em; font-size: 1.1rem; color: var(--white); text-decoration: none; }
+    .footer-copy { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .exec-grid { grid-template-columns: repeat(2, 1fr); }
+      .problem-inner { grid-template-columns: 1fr; gap: 44px; }
+      .ct-top-inner { grid-template-columns: 1fr; gap: 48px; }
+      .ct-form-grid { grid-template-columns: repeat(2, 1fr); }
+      .ct-field:nth-child(2) { border-right: none; }
+      .ct-field:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.1); }
+      .ct-field:nth-child(4) { border-right: none; border-top: 1px solid rgba(255,255,255,0.1); }
+      .how-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      section { padding: 72px 24px; }
+      #hero { padding: 120px 24px 80px; }
+      #roles { padding: 72px 0; }
+      .roles-header { padding: 0 24px; }
+      .exec-grid { grid-template-columns: 1fr; }
+      .how-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+      .ct-top { padding: 64px 24px 52px; }
+      .ct-form-wrap { padding: 48px 24px 60px; }
+      .ct-form-grid { grid-template-columns: 1fr; }
+      .ct-field { border-right: none; border-top: 1px solid rgba(255,255,255,0.1); }
+      .ct-field:first-child { border-top: none; }
+      .ct-headline { font-size: 2.4rem; }
+      .ct-form-bottom { flex-direction: column; align-items: flex-start; }
+      .hero-scroll { left: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">VIVONTIC</a>
+  <a href="#contact" class="nav-cta">Start a Conversation →</a>
+</nav>
+
+<!-- 1. HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Remote Professionals for Modern Companies</div>
+  <h1 class="hero-h1">Execution Services –<br><em>Made Effortless</em></h1>
+  <p class="hero-sub">VIVONTIC provides dedicated remote professionals who integrate directly into your team and execute operational work across engineering, AI, data, marketing, and business operations.</p>
+  <a href="#contact" class="hero-cta">Start a Conversation →</a>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- 2. PROBLEM -->
+<section id="problem">
+  <div class="problem-inner">
+    <div>
+      <div class="s-label">The Core Insight</div>
+      <h2 class="problem-headline">Most companies don't have a talent problem.<br><em>They have an execution problem.</em></h2>
+    </div>
+    <div class="problem-body">
+      <p>Strategy is clear. Goals are defined. But operational execution stalls — because the internal team is stretched, hiring takes months, and the right expertise isn't always available at the right time.</p>
+      <p>Vivontic exists to close that gap. You keep full control of your strategy, processes, and tools. We provide the dedicated execution capacity your team needs to move faster.</p>
+      <p>We do not sell tasks. We provide dedicated professionals who become a seamless extension of your team.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TYPICAL ROLES -->
+<section id="roles">
+  <div class="roles-header">
+    <div class="s-label">Professionals You Can Access</div>
+    <h2 class="s-title">Typical Roles Clients<br>Access From Vivontic</h2>
+    <p class="s-sub" style="margin-top:14px;">Experienced professionals integrating directly into your workflows, tools, and internal communication channels.</p>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="role-pill hi">Full-Stack Developers</div><div class="role-pill">Backend Developers</div><div class="role-pill">DevOps Engineers</div><div class="role-pill hi">AI Engineers</div><div class="role-pill">Machine Learning Engineers</div><div class="role-pill">Prompt Engineers</div><div class="role-pill hi">Data Annotation Specialists</div><div class="role-pill">Lead Generation Specialists</div><div class="role-pill">SEO Specialists</div><div class="role-pill hi">Social Media Managers</div><div class="role-pill">CRM Operations Assistants</div><div class="role-pill">Customer Support Agents</div><div class="role-pill hi">Virtual Executive Assistants</div><div class="role-pill">Video Editors</div><div class="role-pill">Frontend Developers</div><div class="role-pill hi">Mobile App Developers</div>
+      <div class="role-pill hi">Full-Stack Developers</div><div class="role-pill">Backend Developers</div><div class="role-pill">DevOps Engineers</div><div class="role-pill hi">AI Engineers</div><div class="role-pill">Machine Learning Engineers</div><div class="role-pill">Prompt Engineers</div><div class="role-pill hi">Data Annotation Specialists</div><div class="role-pill">Lead Generation Specialists</div><div class="role-pill">SEO Specialists</div><div class="role-pill hi">Social Media Managers</div><div class="role-pill">CRM Operations Assistants</div><div class="role-pill">Customer Support Agents</div><div class="role-pill hi">Virtual Executive Assistants</div><div class="role-pill">Video Editors</div><div class="role-pill">Frontend Developers</div><div class="role-pill hi">Mobile App Developers</div>
+    </div>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track rev">
+      <div class="role-pill">QA Engineers</div><div class="role-pill hi">LLM Engineers</div><div class="role-pill">Data Engineers</div><div class="role-pill">Data Analysts</div><div class="role-pill hi">Sales Operations Assistants</div><div class="role-pill">Email Marketing Specialists</div><div class="role-pill">Graphic Designers</div><div class="role-pill hi">WordPress / Webflow Assistants</div><div class="role-pill">Accounting Assistants</div><div class="role-pill">HR Operations Assistants</div><div class="role-pill hi">Automation Engineers</div><div class="role-pill">Cloud Engineers</div><div class="role-pill">Recruiting Coordinators</div><div class="role-pill hi">Paid Ads Specialists</div><div class="role-pill">Content Moderators</div><div class="role-pill hi">API Integration Engineers</div>
+      <div class="role-pill">QA Engineers</div><div class="role-pill hi">LLM Engineers</div><div class="role-pill">Data Engineers</div><div class="role-pill">Data Analysts</div><div class="role-pill hi">Sales Operations Assistants</div><div class="role-pill">Email Marketing Specialists</div><div class="role-pill">Graphic Designers</div><div class="role-pill hi">WordPress / Webflow Assistants</div><div class="role-pill">Accounting Assistants</div><div class="role-pill">HR Operations Assistants</div><div class="role-pill hi">Automation Engineers</div><div class="role-pill">Cloud Engineers</div><div class="role-pill">Recruiting Coordinators</div><div class="role-pill hi">Paid Ads Specialists</div><div class="role-pill">Content Moderators</div><div class="role-pill hi">API Integration Engineers</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. EXECUTION AREAS -->
+<section id="execution">
+  <div class="inner">
+    <div>
+      <div class="s-label">Capability Domains</div>
+      <h2 class="s-title">Execution Areas</h2>
+    </div>
+    <p class="s-sub">Six operational domains. Full-time, part-time, or project-based — click any area to explore.</p>
+  </div>
+
+  <div class="exec-grid">
+    <a class="exec-card" href="software-development.html">
+      <div class="exec-num">01 — Software Development</div>
+      <div class="exec-title">Software Development</div>
+      <div class="exec-preview">Engineers who build, maintain, and scale modern digital platforms — integrated directly into your development workflows.</div>
+      <div class="exec-arrow">Explore area →</div>
+    </a>
+    <a class="exec-card" href="ai-data.html">
+      <div class="exec-num">02 — AI & Data</div>
+      <div class="exec-title">AI & Data</div>
+      <div class="exec-preview">Specialized talent to build, train, operate, and scale AI-powered and data-driven systems at production grade.</div>
+      <div class="exec-arrow">Explore area →</div>
+    </a>
+    <a class="exec-card" href="data-operations.html">
+      <div class="exec-num">03 — Data Operations</div>
+      <div class="exec-title">Data Operations</div>
+      <div class="exec-preview">Precision, consistency, and scale for structured data workflows across CRM, ERP, PIM, and e-commerce platforms.</div>
+      <div class="exec-arrow">Explore area →</div>
+    </a>
+    <a class="exec-card" href="sales-revenue.html">
+      <div class="exec-num">04 — Sales & Revenue Support</div>
+      <div class="exec-title">Sales & Revenue Support</div>
+      <div class="exec-preview">Operational work that allows your revenue teams to focus entirely on closing deals and growing pipeline.</div>
+      <div class="exec-arrow">Explore area →</div>
+    </a>
+    <a class="exec-card" href="marketing-content.html">
+      <div class="exec-num">05 — Marketing & Content Operations</div>
+      <div class="exec-title">Marketing & Content Operations</div>
+      <div class="exec-preview">Scale content production and campaign execution across multiple channels without losing quality or pace.</div>
+      <div class="exec-arrow">Explore area →</div>
+    </a>
+    <a class="exec-card" href="business-support.html">
+      <div class="exec-num">06 — Business & Customer Support</div>
+      <div class="exec-title">Business & Customer Support</div>
+      <div class="exec-preview">Operate essential support functions efficiently — customer service, HR, finance, and executive assistance.</div>
+      <div class="exec-arrow">Explore area →</div>
+    </a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="inner">
+    <div class="s-label">Delivery Model</div>
+    <h2 class="s-title" style="margin:12px 0 14px;">How Vivontic Works</h2>
+    <p class="s-sub">Designed to remove hiring friction, reduce operational risk, and enable organizations to scale capacity quickly.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-item"><div class="how-icon">👤</div><div class="how-name">Dedicated Professionals</div><div class="how-desc">Every client works with dedicated Vivontic professionals — no anonymous task pooling, no rotating workforce. Clear ownership, consistent quality.</div></div>
+    <div class="how-item"><div class="how-icon">⚡</div><div class="how-name">Flexible Engagement</div><div class="how-desc">Full-time, part-time, or project-based. Teams can scale up or down depending on workload and priorities at any time.</div></div>
+    <div class="how-item"><div class="how-icon">🚀</div><div class="how-name">Fast Onboarding</div><div class="how-desc">Professionals integrate into your tools, workflows, and documentation standards within days — not months.</div></div>
+    <div class="how-item"><div class="how-icon">🎯</div><div class="how-name">Free Trial Task</div><div class="how-desc">A real task from your workload — before any long-term engagement. Evaluate quality, communication, and speed first.</div></div>
+    <div class="how-item"><div class="how-icon">✅</div><div class="how-name">Quality Assurance</div><div class="how-desc">Pre-vetted professionals, continuous performance monitoring, structured feedback loops, and replacement options if expectations aren't met.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+  <!-- TOP: headline + steps -->
+  <div class="ct-top">
+    <div class="ct-top-inner">
+      <div>
+        <h2 class="ct-headline">Start a<br><em>conversation.</em></h2>
+      </div>
+      <div>
+        <p class="ct-tagline">Three steps from first contact to a dedicated professional contributing to your team.</p>
+        <div class="ct-steps">
+          <div class="ct-step">
+            <div class="ct-step-dot"></div>
+            <div class="ct-step-num">01</div>
+            <div class="ct-step-text"><strong>Discovery Conversation</strong>Short call to understand your operational needs.</div>
+          </div>
+          <div class="ct-step">
+            <div class="ct-step-dot"></div>
+            <div class="ct-step-num">02</div>
+            <div class="ct-step-text"><strong>Free Trial Task</strong>A real task to validate quality before any commitment.</div>
+          </div>
+          <div class="ct-step">
+            <div class="ct-step-dot"></div>
+            <div class="ct-step-num">03</div>
+            <div class="ct-step-text"><strong>Fast Onboarding</strong>Your professional integrates and contributes within days.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM: borderless form -->
+  <div class="ct-form-wrap">
+    <div class="ct-form-inner">
+      <div class="ct-form-title">Send a message</div>
+      <div class="ct-form-grid">
+        <div class="ct-field">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name" />
+          <div class="ct-field-focus-bar"></div>
+        </div>
+        <div class="ct-field">
+          <label>Company</label>
+          <input type="text" placeholder="Company name" />
+          <div class="ct-field-focus-bar"></div>
+        </div>
+        <div class="ct-field">
+          <label>Role</label>
+          <input type="text" placeholder="Your role" />
+          <div class="ct-field-focus-bar"></div>
+        </div>
+        <div class="ct-field" style="border-right:none;">
+          <label>Email</label>
+          <input type="email" placeholder="hello@company.com" />
+          <div class="ct-field-focus-bar"></div>
+        </div>
+        <div class="ct-field ct-message-row">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your execution needs — which area, team size, and timeline..."></textarea>
+        </div>
+      </div>
+      <div class="ct-form-bottom">
+        <div>
+          <button class="ct-submit">Send Message →</button>
+          <p class="ct-submit-note" style="margin-top:12px;">We usually respond within 24 hours.</p>
+        </div>
+        <div class="ct-email-alt">
+          Or email us directly at <a href="mailto:hello@vivontic.com">hello@vivontic.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">VIVONTIC</a>
+  <span class="footer-copy">© 2026 VIVONTIC · Operated by KAYconcept GmbH</span>
+</footer>
+
+</body>
+</html>
